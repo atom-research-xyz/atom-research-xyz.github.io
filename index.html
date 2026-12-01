@@ -1,147 +1,149 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atom Research</title>
-  <meta name="description" content="Atom Research is a deep research lab working on autonomous research agents and energy-efficient AI inference.">
-  <meta property="og:title" content="Atom Research">
-  <meta property="og:description" content="A deep research lab building machines that do science, efficiently.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atom Research</title>
+<meta name="description" content="Atom Research is an AI research lab making intelligence fast, cheap and able to run anywhere: Nebula OCR, Orion, MilliJoule, Discovery OS and Scout.">
+<meta property="og:title" content="Atom Research">
+<meta property="og:description" content="Atom Research is an AI research lab making intelligence fast, cheap and able to run anywhere: Nebula OCR, Orion, MilliJoule, Discovery OS and Scout.">
+<meta name="theme-color" content="#f3f1ea">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas class="stars" data-viz="stars" aria-hidden="true"></canvas>
-  <div class="page">
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="./" aria-label="Atom Research home">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.4" fill="currentColor" stroke="none"/></svg>
-          <span>Atom Research</span>
-        </a>
-        <nav class="nav">
-          <a href="discovery-os.html">Discovery OS</a>
-          <a href="millijoule.html">MilliJoule</a>
-          <a class="hide-sm" href="#principles">Principles</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero">
-        <canvas class="hero-canvas" data-viz="atom" aria-hidden="true"></canvas>
-        <div class="wrap">
-          <div class="hero-top fade-in">
-            <span class="label" data-scramble>Deep research lab</span>
-            <span class="label" data-scramble>Est. 2026</span>
-          </div>
-          <div>
-          <h1 class="mega">
-            <span class="line"><span>Atom <span class="dim">Research</span></span></span>
-          </h1>
-          <div class="hero-foot fade-in">
-            <p>We build AI that does research, and the engine that makes it cheap enough to run everywhere.</p>
-            <div class="btns">
-              <a class="btn solid" href="#research">Our research <span class="arrow">→</span></a>
-              <a class="btn" href="#principles">Principles</a>
-            </div>
-          </div>
-          </div>
-        </div>
-        <div class="scroll-cue" aria-hidden="true"></div>
-      </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Autonomous research<i>✦</i></span><span>Energy-first inference<i>✦</i></span><span>Evidence over claims<i>✦</i></span><span>Joules per token<i>✦</i></span><span>Agents that show their work<i>✦</i></span><span>Measure what matters<i>✦</i></span>
-          <span>Autonomous research<i>✦</i></span><span>Energy-first inference<i>✦</i></span><span>Evidence over claims<i>✦</i></span><span>Joules per token<i>✦</i></span><span>Agents that show their work<i>✦</i></span><span>Measure what matters<i>✦</i></span>
-        </div>
-      </div>
-
-      <section class="section">
-        <div class="wrap">
-          <span class="label reveal" data-scramble>The problem</span>
-          <p class="statement reveal d1" style="margin-top:28px">Discovery moves at the speed of experiments. AI can speed it up, but only if its results can be <em>trusted</em> and it's cheap enough in <span class="en">energy</span> to run at scale.</p>
-        </div>
-      </section>
-
-      <section class="section" id="research">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label" data-scramble>Research</span>
-            <div>
-              <h2>What we're<br>building</h2>
-              <p>Two products that answer each half of the problem.</p>
-            </div>
-          </div>
-          <div class="panels reveal d1">
-            <span class="plus tl"></span><span class="plus tr"></span><span class="plus bl"></span><span class="plus br"></span>
-            <a class="panel" href="discovery-os.html">
-              <div class="viz">
-                <span class="label">01 · Autonomous research</span>
-                <canvas data-viz="tree" aria-hidden="true"></canvas>
-              </div>
-              <div class="body">
-                <h3>Discovery OS</h3>
-                <p>An AI research team that reads the literature, runs the experiments and shows its work, so every result can be checked.</p>
-                <span class="go">Read more <span class="arrow">→</span></span>
-              </div>
-            </a>
-            <a class="panel energy" href="millijoule.html">
-              <div class="viz">
-                <span class="label energy">02 · Energy-first inference</span>
-                <canvas data-viz="power" aria-hidden="true"></canvas>
-              </div>
-              <div class="body">
-                <h3>MilliJoule</h3>
-                <p>An AI inference engine built to spend as little energy as possible on every answer, on NVIDIA, Apple and AMD chips.</p>
-                <span class="go">Read more <span class="arrow">→</span></span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="principles">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label" data-scramble>Principles</span>
-            <div><h2>How we work</h2></div>
-          </div>
-          <div class="principles">
-            <div class="principle reveal">
-              <span class="n">01</span>
-              <h3>Evidence over claims</h3>
-              <p>Every result traces back to the code and data behind it.</p>
-            </div>
-            <div class="principle reveal d1">
-              <span class="n">02</span>
-              <h3>Measure what matters</h3>
-              <p>Real tasks and real hardware, not numbers that are easy to game.</p>
-            </div>
-            <div class="principle reveal d2">
-              <span class="n">03</span>
-              <h3>Efficiency is a feature</h3>
-              <p>Energy is a number we design for from day one.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <p class="footer-mega" aria-hidden="true">Atom Research</p>
-        <div class="footer-row">
-          <span>© 2026 Atom Research</span>
-          <nav><a href="discovery-os.html">Discovery OS</a><a href="millijoule.html">MilliJoule</a><a href="#principles">Principles</a></nav>
-        </div>
-      </div>
-    </footer>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Atom Research home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#16140f" stroke-width="2.4" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#16140f" stroke-width="2.4" transform="rotate(30 20 20)" opacity=".35"/><circle cx="20" cy="20" r="4.4" fill="#ff4f1f"/></svg><span>Atom<small>Research</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="nebula.html">Nebula OCR</a>
+      <a href="millijoule.html">MilliJoule</a>
+      <a href="discovery-os.html">Discovery OS</a>
+      <a href="https://github.com/atom-research-xyz/Scout">Scout</a>
+    </nav>
+    <a class="btn dark sm" data-contact href="#">Get in touch</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </div>
-  <script src="site.js"></script>
+</header>
+<main>
+
+<section class="graph"><div class="wrap hero">
+  <span class="eyebrow">An AI research lab</span>
+  <h1>Intelligence that's fast, cheap and runs anywhere.</h1>
+  <div class="hero-row">
+    <div>
+      <p class="lede">Atom Research builds small, efficient AI models and the engines that run them. Less compute per answer means lower cost, faster responses, and AI that fits on the hardware you already have.</p>
+      <div class="btns"><a class="btn solid" href="#products">See our products <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" data-contact href="#">Get in touch</a></div>
+    </div>
+    <ul class="ledger"><li><a href="nebula.html">Nebula OCR<span>Documents → Markdown</span><i aria-hidden="true">→</i></a></li><li><a href="index.html#orion">Orion<span>Documents → JSON</span><i aria-hidden="true">→</i></a></li><li><a href="millijoule.html">MilliJoule<span>Energy-first inference</span><i aria-hidden="true">→</i></a></li><li><a href="discovery-os.html">Discovery OS<span>Automated research</span><i aria-hidden="true">→</i></a></li><li><a href="https://github.com/atom-research-xyz/Scout">Scout<span>Open-source assistant</span><i aria-hidden="true">→</i></a></li></ul>
+  </div>
+</div></section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Most AI is slow and expensive. It doesn't have to be.</h2><p>Bigger models on bigger GPUs is one way to build AI. We take the other: make every answer cost less compute, and the rest follows.</p></div>
+    <div class="cols3">
+      <div class="col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 4.5 13.5h6.5l-1 8 9-11h-6.5z"/></svg><h3>Fast</h3><p>Small models answer quickly. On a 16 GB Mac, MilliJoule generated text about twice as fast as mlx-lm in our tests.</p></div>
+      <div class="col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg><h3>Cheap</h3><p>Less compute per answer means a smaller bill. Nebula reads documents on an ordinary CPU, with no GPU to rent.</p></div>
+      <div class="col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg><h3>Runs anywhere</h3><p>Laptops, your own servers, devices, even offline. Your data can stay exactly where it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="products">
+  <div class="wrap">
+    <div class="head"><h2>What we make</h2><p>Five products from one lab. Each one puts the same idea to work on a different problem.</p></div>
+    <a class="feature" href="nebula.html" style="text-decoration:none">
+      <div>
+        <span class="eyebrow">Featured · Early access</span>
+        <h3>Nebula OCR</h3>
+        <p>Turns PDFs, scans and photos into clean Markdown: text, tables, math and layout, in reading order. Runs on a CPU, fully offline, in about 50 MB.</p>
+        <p style="margin-top:22px;color:#fff;font-weight:600">See how it works →</p>
+      </div>
+      <div class="bench-grid">
+        <div class="paper" aria-hidden="true"><div class="ln h"></div><div class="ln s"></div><div class="ln" style="width:52%"></div><div style="height:12px"></div><div class="ln"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:70%"></div><div class="tbl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="eq">Total = Σ qty × price</div><span class="bx" style="left:5%;top:4%;width:72%;height:9%"><em>Title</em></span><span class="bx" style="left:5%;top:23%;width:90%;height:20%"><em>Text</em></span><span class="bx" style="left:5%;top:46%;width:90%;height:30%"><em>Table</em></span><span class="bx" style="left:15%;top:73%;width:70%;height:12%"><em>Formula</em></span></div>
+        <div class="md"><span class="k">#</span> <span class="h">Invoice INV-2041</span>
+Northwind Supply Co. · 12 Nov 2026
+
+Payment due within 30 days.
+
+<span class="k">|</span> Item           <span class="k">|</span> Qty <span class="k">|</span> Amount <span class="k">|</span>
+<span class="k">|---|---|---|</span>
+<span class="k">|</span> Steel brackets <span class="k">|</span>  40 <span class="k">|</span> 312.00 <span class="k">|</span>
+<span class="k">|</span> Hex bolts M8   <span class="k">|</span> 500 <span class="k">|</span>  85.00 <span class="k">|</span>
+
+<span class="k">$$</span> \text{Total} = \sum q \times p <span class="k">$$</span></div>
+      </div>
+    </a>
+    <div class="pcards">
+      <div class="pcard" id="orion"><div class="top2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-3 1.2-3 3v2.3c0 1.4-.8 2.2-2 2.2 1.2 0 2 .8 2 2.2v2.3c0 1.8.5 3 3 3M15.5 3.5c2.5 0 3 1.2 3 3v2.3c0 1.4.8 2.2 2 2.2-1.2 0-2 .8-2 2.2v2.3c0 1.8-.5 3-3 3"/></svg><span class="status">Research preview</span></div><h3>Orion</h3><p>Give it a document and a JSON template, get the template filled in. A 4.3 MB model whose output is always valid JSON.</p></div>
+      <a class="pcard" href="millijoule.html"><div class="top2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 4.5 13.5h6.5l-1 8 9-11h-6.5z"/></svg><span class="status live">On Apple silicon</span></div><h3>MilliJoule</h3><p>An inference engine that spends as little energy as possible on every answer. NVIDIA and AMD versions are planned.</p><span class="go2">Learn more →</span></a>
+      <a class="pcard" href="discovery-os.html"><div class="top2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.8h5M10.5 2.8v6L4.8 18.5a1.8 1.8 0 0 0 1.6 2.7h11.2a1.8 1.8 0 0 0 1.6-2.7L13.5 8.8v-6"/><path d="M7.5 14.5h9"/></svg><span class="status">In development</span></div><h3>Discovery OS</h3><p>An AI research team that reads the papers, runs the experiments and shows its work, so every result can be checked.</p><span class="go2">Learn more →</span></a>
+      <a class="pcard" href="https://github.com/atom-research-xyz/Scout"><div class="top2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8 8 0 0 1-11.8 7l-4.2 1.2 1.2-4A8 8 0 1 1 20.5 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><span class="status live">Open source</span></div><h3>Scout</h3><p>An always-on personal assistant for desktop, web and phone. It remembers what matters and asks before it acts.</p><span class="go2">View on GitHub ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band blue">
+  <div class="wrap">
+    <div class="head"><h2>Small, fast, measured.</h2><p>Numbers anyone can check: the size of the files we ship and speed on everyday hardware.</p></div>
+    <div class="figs">
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">~50<small>MB</small></div><h3>Nebula OCR</h3><p>The whole document pipeline, on disk.</p></div>
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">4.3<small>MB</small></div><h3>Orion</h3><p>Document to JSON, at 4-bit.</p></div>
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">2<small>×</small></div><h3>MilliJoule</h3><p>Faster than mlx-lm on a 16 GB Mac.<sup>1</sup></p></div>
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">0</div><h3>GPUs needed</h3><p>For Nebula and Orion.</p></div>
+    </div>
+    <p class="note" style="color:#a9a393">1. Qwen3.5-9B, one conversation, Apple M4 with 16 GB, November 2026. <a href="millijoule-mlx.html" style="color:#fff">Full method and results</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="principles">
+  <div class="wrap">
+    <div class="head"><h2>How we work</h2><p>We are a small lab. These rules keep us honest.</p></div>
+    <ul class="rules">
+      <li><strong>Evidence over claims</strong><span>We publish a number only when we can show how it was measured. If it isn't reproducible, it isn't on this site.</span></li>
+      <li><strong>Measure what matters</strong><span>Real documents, real hardware and real workloads, not benchmarks that are easy to game.</span></li>
+      <li><strong>Efficiency is a feature</strong><span>Size, speed and energy are design goals from day one, not clean-up work at the end.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tint"><div class="wrap cta">
+  <div><h2>Make your AI faster and cheaper.</h2><p>Need documents parsed, models served for less, or research done faster? Tell us what you're working on.</p></div>
+  <div class="btns"><a class="btn solid" data-contact href="#">Get in touch <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#products">See our products</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="Atom Research home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(30 20 20)" opacity=".35"/><circle cx="20" cy="20" r="4.4" fill="#ff4f1f"/></svg><span>Atom<small>Research</small></span></a>
+        <p class="tagline">An AI research lab making intelligence fast, cheap and able to run anywhere.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="nebula.html">Nebula OCR</a></li>
+        <li><a href="index.html#orion">Orion</a></li>
+        <li><a href="millijoule.html">MilliJoule</a></li>
+        <li><a href="discovery-os.html">Discovery OS</a></li>
+        <li><a href="https://github.com/atom-research-xyz/Scout">Scout</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#principles">How we work</a></li>
+        <li><a href="https://github.com/atom-research-xyz">GitHub</a></li>
+      </ul></div>
+      <div><h4>Get started</h4><ul>
+        <li><a data-contact href="#">Get in touch</a></li>
+        <li><a href="nebula.html#run">Nebula early access</a></li>
+      </ul></div>
+    </div>
+    <div class="base"><span>© <span data-year>2026</span> Atom Research</span><span>Fast, cheap intelligence. Measured honestly.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,217 +1,127 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MilliJoule on Apple silicon · Atom Research</title>
-  <meta name="description" content="MilliJoule on Apple silicon: frontier intelligence, now local. Run models larger than your Mac's memory, with generations up to 2.1× faster.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MilliJoule on Apple silicon · Atom Research</title>
+<meta name="description" content="MilliJoule on Apple silicon: run models larger than your Mac's memory, with text generation about 2× faster than mlx-lm in our tests.">
+<meta property="og:title" content="MilliJoule on Apple silicon · Atom Research">
+<meta property="og:description" content="MilliJoule on Apple silicon: run models larger than your Mac's memory, with text generation about 2× faster than mlx-lm in our tests.">
+<meta name="theme-color" content="#f3f1ea">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body class="energy-page">
-  <canvas class="stars" data-viz="stars" aria-hidden="true"></canvas>
-  <div class="page">
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="./" aria-label="Atom Research home">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.4" fill="currentColor" stroke="none"/></svg>
-          <span>Atom Research</span>
-        </a>
-        <nav class="nav">
-          <a href="discovery-os.html">Discovery OS</a>
-          <a href="millijoule.html" aria-current="page">MilliJoule</a>
-          <a class="hide-sm" href="./#principles">Principles</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="p-hero">
-        <canvas data-viz="experts" aria-hidden="true"></canvas>
-        <div class="wrap">
-          <a class="crumb fade-in" href="millijoule.html">← MilliJoule</a>
-          <h1 class="mega" style="white-space:normal"><span class="line"><span>Apple</span></span><span class="line"><span class="dim">Silicon</span></span></h1>
-          <p class="lede fade-in">Frontier intelligence, now local. Run models larger than your Mac's memory, with generations up to 2.1× faster.</p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="stats reveal">
-            <span class="plus tl"></span><span class="plus tr"></span><span class="plus bl"></span><span class="plus br"></span>
-            <div class="stat">
-              <div class="big">2<small>×</small></div>
-              <h3>Faster than mlx-lm</h3>
-              <p>Generating text for one conversation.<sup>1</sup></p>
-            </div>
-            <div class="stat">
-              <div class="big">1.5<small>×</small></div>
-              <h3>More throughput</h3>
-              <p>Than vllm-mlx, serving eight users at once.<sup>2</sup></p>
-            </div>
-            <div class="stat">
-              <div class="big">6.8<small>×</small></div>
-              <h3>Faster than llama.cpp</h3>
-              <p>On a 35B model bigger than the Mac's memory.<sup>3</sup></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label energy" data-scramble>Speed</span>
-            <div>
-              <h2>Faster for one,<br>faster for many</h2>
-              <p>Qwen3.5-9B against the most popular open engines on Mac.</p>
-            </div>
-          </div>
-          <div class="chart-pair">
-            <div class="chart reveal d1">
-              <div class="chart-head">
-                <h3>One conversation<sup>1</sup></h3>
-                <span class="unit">words per second*</span>
-              </div>
-              <ul class="bars">
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:100%"></i></span><span class="val">44.6</span></li>
-                <li><span class="name">Ollama</span><span class="track"><i style="--w:66.6%"></i></span><span class="val">29.7</span></li>
-                <li><span class="name">vllm-mlx</span><span class="track"><i style="--w:53.6%"></i></span><span class="val">23.9</span></li>
-                <li><span class="name">mlx-lm</span><span class="track"><i style="--w:48.4%"></i></span><span class="val">21.6</span></li>
-                <li><span class="name">llama.cpp</span><span class="track"><i style="--w:41.5%"></i></span><span class="val">18.5</span></li>
-              </ul>
-            </div>
-            <div class="chart reveal d2">
-              <div class="chart-head">
-                <h3>Many users at once<sup>2</sup></h3>
-                <span class="unit">words per second*, all users</span>
-              </div>
-              <ul class="bars">
-                <li><span class="group">8 users</span></li>
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:84.6%"></i></span><span class="val">68.5</span></li>
-                <li><span class="name">vllm-mlx</span><span class="track"><i style="--w:55.3%"></i></span><span class="val">44.8</span></li>
-                <li><span class="group">16 users</span></li>
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:92.3%"></i></span><span class="val">74.8</span></li>
-                <li><span class="name">vllm-mlx</span><span class="track"><i style="--w:55.1%"></i></span><span class="val">44.6</span></li>
-                <li><span class="group">32 users</span></li>
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:99.3%"></i></span><span class="val">80.4</span></li>
-                <li><span class="name">vllm-mlx</span><span class="track"><i style="--w:86.2%"></i></span><span class="val">69.8</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap split">
-          <div class="reveal">
-            <span class="label energy" data-scramble>Bigger than memory</span>
-            <h2 class="split-title">A 20 GB model on a 16 GB Mac</h2>
-            <p class="big">Big mixture-of-experts models only use a small part of themselves for each word. MilliJoule loads just that part, so models larger than your Mac's memory still run.</p>
-          </div>
-          <div class="chart reveal d1">
-            <div class="chart-head">
-              <h3>Qwen3.6-35B<sup>3</sup></h3>
-              <span class="unit">words per second*</span>
-            </div>
-            <ul class="bars">
-              <li><span class="group">Writing the answer</span></li>
-              <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:100%"></i></span><span class="val">21.7</span></li>
-              <li><span class="name">llama.cpp</span><span class="track"><i style="--w:14.7%"></i></span><span class="val">3.2</span></li>
-              <li><span class="group">Reading the prompt</span></li>
-              <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:100%"></i></span><span class="val">277</span></li>
-              <li><span class="name">llama.cpp</span><span class="track"><i style="--w:4.7%"></i></span><span class="val">13.0</span></li>
-              <li class="na"><span class="name">mlx-lm</span><span class="track"><i></i></span><span class="val">Can't run it</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label energy" data-scramble>More models</span>
-            <div>
-              <h2>Fastest on long<br>conversations</h2>
-              <p>One engine for mixture-of-experts models from OpenAI, DeepSeek, Qwen and AllenAI. On long conversations it was the fastest Mac engine we tested on each of these.</p>
-            </div>
-          </div>
-          <div class="chart-trio">
-            <div class="chart reveal d1">
-              <div class="chart-head">
-                <h3>gpt-oss-20b<sup>4</sup></h3>
-                <span class="unit">words per second*</span>
-              </div>
-              <ul class="bars">
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:100%"></i></span><span class="val">38.3</span></li>
-                <li><span class="name">llama.cpp</span><span class="track"><i style="--w:91.5%"></i></span><span class="val">35.1</span></li>
-                <li><span class="name">Ollama</span><span class="track"><i style="--w:89.4%"></i></span><span class="val">34.3</span></li>
-                <li><span class="name">LM Studio</span><span class="track"><i style="--w:87%"></i></span><span class="val">33.3</span></li>
-              </ul>
-            </div>
-            <div class="chart reveal d2">
-              <div class="chart-head">
-                <h3>DeepSeek-V2-Lite<sup>4</sup></h3>
-                <span class="unit">words per second*</span>
-              </div>
-              <ul class="bars">
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:100%"></i></span><span class="val">52.2</span></li>
-                <li><span class="name">vllm-mlx</span><span class="track"><i style="--w:95%"></i></span><span class="val">49.6</span></li>
-                <li><span class="name">llama.cpp</span><span class="track"><i style="--w:78.5%"></i></span><span class="val">41.0</span></li>
-                <li><span class="name">Ollama</span><span class="track"><i style="--w:67%"></i></span><span class="val">35.0</span></li>
-              </ul>
-            </div>
-            <div class="chart reveal d3">
-              <div class="chart-head">
-                <h3>OLMoE-1B-7B<sup>4</sup></h3>
-                <span class="unit">words per second*</span>
-              </div>
-              <ul class="bars">
-                <li class="us"><span class="name">MilliJoule</span><span class="track"><i style="--w:100%"></i></span><span class="val">99.8</span></li>
-                <li><span class="name">vllm-mlx</span><span class="track"><i style="--w:99.1%"></i></span><span class="val">98.9</span></li>
-                <li><span class="name">mlx-lm</span><span class="track"><i style="--w:92.7%"></i></span><span class="val">92.5</span></li>
-                <li><span class="name">LM Studio</span><span class="track"><i style="--w:92.3%"></i></span><span class="val">92.1</span></li>
-                <li><span class="name">llama.cpp</span><span class="track"><i style="--w:88.4%"></i></span><span class="val">88.2</span></li>
-                <li><span class="name">Ollama</span><span class="track"><i style="--w:87.8%"></i></span><span class="val">87.6</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" style="padding:56px 0">
-        <div class="wrap">
-          <ol class="footnotes reveal">
-            <li class="plain">Apple M4 Mac (10-core GPU, 16 GB), macOS 27.3, November 2026. 4-bit models, 128 new tokens. Each engine was set up by us: mlx-lm 0.32.2, vllm-mlx 0.6.0, Ollama 0.40.16, LM Studio 0.4.25, llama.cpp build 12359. *Tokens per second; a token is roughly a word.</li>
-            <li>Qwen3.5-9B, one chat request. MilliJoule, Ollama and vllm-mlx all use speculative decoding with the model's built-in draft layer; MilliJoule's output is identical to standard decoding. The gain depends on how predictable the text is.</li>
-            <li>Qwen3.5-9B, many users: 1.5× vllm-mlx at 8 requests, 1.7× at 16 and 1.15× at 32.</li>
-            <li>Qwen3.6-35B-A3B, 20 GB, streamed from the SSD. Writing: 128 tokens after a 2,048-token conversation. Reading: a 2,048-token prompt. llama.cpp with experts on the CPU, as it runs out of GPU memory by default.</li>
-            <li>128 tokens after a 2,048-token conversation, mean of 5–10 runs. gpt-oss-20b with 8-bit attention weights, the precision llama.cpp uses. On short conversations vllm-mlx leads on DeepSeek-V2-Lite and ties on OLMoE.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap next reveal">
-          <span class="label energy">Back</span>
-          <a class="big" href="millijoule.html">MilliJoule →</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <p class="footer-mega" aria-hidden="true">Atom Research</p>
-        <div class="footer-row">
-          <span>© 2026 Atom Research</span>
-          <nav><a href="./">Home</a><a href="discovery-os.html">Discovery OS</a><a href="millijoule.html">MilliJoule</a></nav>
-        </div>
-      </div>
-    </footer>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Atom Research home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#16140f" stroke-width="2.4" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#16140f" stroke-width="2.4" transform="rotate(30 20 20)" opacity=".35"/><circle cx="20" cy="20" r="4.4" fill="#ff4f1f"/></svg><span>Atom<small>Research</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="nebula.html">Nebula OCR</a>
+      <a href="millijoule.html" aria-current="page">MilliJoule</a>
+      <a href="discovery-os.html">Discovery OS</a>
+      <a href="https://github.com/atom-research-xyz/Scout">Scout</a>
+    </nav>
+    <a class="btn dark sm" data-contact href="#">Get in touch</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </div>
-  <script src="site.js"></script>
+</header>
+<main>
+
+<section class="graph"><div class="wrap hero">
+  <a class="crumb" href="millijoule.html">← MilliJoule</a>
+  <h1>Frontier models, now local on your Mac.</h1>
+  <div class="hero-row">
+    <p class="lede">MilliJoule runs models larger than your Mac's memory, and generated text about twice as fast as mlx-lm in our tests.</p>
+    <ul class="facts"><li><b>Test machine</b><span>Apple M4, 16 GB</span></li><li><b>Models</b><span>4-bit</span></li><li><b>Measured</b><span>November 2026</span></li></ul>
+  </div>
+</div></section>
+
+<section class="band blue">
+  <div class="wrap">
+    <div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">2<small style="color:var(--lime)">×</small></div><h3>Faster than mlx-lm</h3><p>Generating text for one conversation.<sup>1</sup></p></div>
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">1.5<small style="color:var(--lime)">×</small></div><h3>More throughput</h3><p>Than vllm-mlx, serving eight users at once.<sup>2</sup></p></div>
+      <div class="fig" style="border-color:#fff"><div class="n" style="color:#fff">6.8<small style="color:var(--lime)">×</small></div><h3>Faster than llama.cpp</h3><p>On a 35B model bigger than the Mac's memory.<sup>3</sup></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Faster for one, faster for many.</h2><p>Qwen3.5-9B against the most popular open engines on Mac.</p></div>
+    <div class="charts">
+      <div class="chart"><h3>One conversation<sup>1</sup></h3><p class="unit">Tokens per second</p><ul class="bars"><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:100%"></i></span><span class="v">44.6</span></li><li><span>Ollama</span><span class="t"><i style="--w:66.6%"></i></span><span class="v">29.7</span></li><li><span>vllm-mlx</span><span class="t"><i style="--w:53.6%"></i></span><span class="v">23.9</span></li><li><span>mlx-lm</span><span class="t"><i style="--w:48.4%"></i></span><span class="v">21.6</span></li><li><span>llama.cpp</span><span class="t"><i style="--w:41.5%"></i></span><span class="v">18.5</span></li></ul></div>
+      <div class="chart"><h3>Many users at once<sup>2</sup></h3><p class="unit">Tokens per second, all users</p><ul class="bars"><li class="g">8 users</li><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:84.6%"></i></span><span class="v">68.5</span></li><li><span>vllm-mlx</span><span class="t"><i style="--w:55.3%"></i></span><span class="v">44.8</span></li><li class="g">16 users</li><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:92.3%"></i></span><span class="v">74.8</span></li><li><span>vllm-mlx</span><span class="t"><i style="--w:55.1%"></i></span><span class="v">44.6</span></li><li class="g">32 users</li><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:99.3%"></i></span><span class="v">80.4</span></li><li><span>vllm-mlx</span><span class="t"><i style="--w:86.2%"></i></span><span class="v">69.8</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap split">
+    <div><h2 style="margin-bottom:20px">A 20 GB model on a 16 GB Mac.</h2><p class="big">Big mixture-of-experts models only use a small part of themselves for each word. MilliJoule loads just that part, so models larger than your Mac's memory still run.</p></div>
+    <div class="chart"><h3>Qwen3.6-35B<sup>3</sup></h3><p class="unit">Tokens per second</p><ul class="bars"><li class="g">Writing the answer</li><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:100%"></i></span><span class="v">21.7</span></li><li><span>llama.cpp</span><span class="t"><i style="--w:14.7%"></i></span><span class="v">3.2</span></li><li class="g">Reading the prompt</li><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:100%"></i></span><span class="v">277</span></li><li><span>llama.cpp</span><span class="t"><i style="--w:4.7%"></i></span><span class="v">13.0</span></li><li class="na"><span>mlx-lm</span><span class="t"><i style="--w:0%"></i></span><span class="v">Can't run</span></li></ul></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Fastest on long conversations.</h2><p>One engine for mixture-of-experts models from OpenAI, DeepSeek, Qwen and AllenAI. On long conversations it was the fastest Mac engine we tested on each.</p></div>
+    <div class="charts three">
+      <div class="chart"><h3>gpt-oss-20b<sup>4</sup></h3><p class="unit">Tokens per second</p><ul class="bars"><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:100%"></i></span><span class="v">38.3</span></li><li><span>llama.cpp</span><span class="t"><i style="--w:91.5%"></i></span><span class="v">35.1</span></li><li><span>Ollama</span><span class="t"><i style="--w:89.4%"></i></span><span class="v">34.3</span></li><li><span>LM Studio</span><span class="t"><i style="--w:87%"></i></span><span class="v">33.3</span></li></ul></div>
+      <div class="chart"><h3>DeepSeek-V2-Lite<sup>4</sup></h3><p class="unit">Tokens per second</p><ul class="bars"><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:100%"></i></span><span class="v">52.2</span></li><li><span>vllm-mlx</span><span class="t"><i style="--w:95%"></i></span><span class="v">49.6</span></li><li><span>llama.cpp</span><span class="t"><i style="--w:78.5%"></i></span><span class="v">41.0</span></li><li><span>Ollama</span><span class="t"><i style="--w:67%"></i></span><span class="v">35.0</span></li></ul></div>
+      <div class="chart"><h3>OLMoE-1B-7B<sup>4</sup></h3><p class="unit">Tokens per second</p><ul class="bars"><li class="us"><span>MilliJoule</span><span class="t"><i style="--w:100%"></i></span><span class="v">99.8</span></li><li><span>vllm-mlx</span><span class="t"><i style="--w:99.1%"></i></span><span class="v">98.9</span></li><li><span>mlx-lm</span><span class="t"><i style="--w:92.7%"></i></span><span class="v">92.5</span></li><li><span>LM Studio</span><span class="t"><i style="--w:92.3%"></i></span><span class="v">92.1</span></li><li><span>llama.cpp</span><span class="t"><i style="--w:88.4%"></i></span><span class="v">88.2</span></li><li><span>Ollama</span><span class="t"><i style="--w:87.8%"></i></span><span class="v">87.6</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight rule">
+  <div class="wrap">
+    <p class="note" style="margin:0 0 14px">Apple M4 Mac (10-core GPU, 16 GB), macOS 27.3, November 2026. 4-bit models, 128 new tokens. Each engine was set up by us: mlx-lm 0.32.2, vllm-mlx 0.6.0, Ollama 0.40.16, LM Studio 0.4.25, llama.cpp build 12359. A token is roughly a word.</p>
+    <ol class="foot-notes">
+      <li>Qwen3.5-9B, one chat request. MilliJoule, Ollama and vllm-mlx all use speculative decoding with the model's built-in draft layer; MilliJoule's output is identical to standard decoding. The gain depends on how predictable the text is.</li>
+      <li>Qwen3.5-9B, many users: 1.5× vllm-mlx at 8 requests, 1.7× at 16 and 1.15× at 32.</li>
+      <li>Qwen3.6-35B-A3B, 20 GB, streamed from the SSD. Writing: 128 tokens after a 2,048-token conversation. Reading: a 2,048-token prompt. llama.cpp with experts on the CPU, as it runs out of GPU memory by default.</li>
+      <li>128 tokens after a 2,048-token conversation, mean of 5–10 runs. gpt-oss-20b with 8-bit attention weights, the precision llama.cpp uses. On short conversations vllm-mlx leads on DeepSeek-V2-Lite and ties on OLMoE.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band tint"><div class="wrap cta">
+  <div><h2>Want MilliJoule on your Macs?</h2><p>Tell us what you run and on which machines. We'll tell you honestly whether MilliJoule helps.</p></div>
+  <div class="btns"><a class="btn solid" data-contact href="#">Get in touch <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="millijoule.html">Back to MilliJoule</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="Atom Research home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(30 20 20)" opacity=".35"/><circle cx="20" cy="20" r="4.4" fill="#ff4f1f"/></svg><span>Atom<small>Research</small></span></a>
+        <p class="tagline">An AI research lab making intelligence fast, cheap and able to run anywhere.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="nebula.html">Nebula OCR</a></li>
+        <li><a href="index.html#orion">Orion</a></li>
+        <li><a href="millijoule.html">MilliJoule</a></li>
+        <li><a href="discovery-os.html">Discovery OS</a></li>
+        <li><a href="https://github.com/atom-research-xyz/Scout">Scout</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#principles">How we work</a></li>
+        <li><a href="https://github.com/atom-research-xyz">GitHub</a></li>
+      </ul></div>
+      <div><h4>Get started</h4><ul>
+        <li><a data-contact href="#">Get in touch</a></li>
+        <li><a href="nebula.html#run">Nebula early access</a></li>
+      </ul></div>
+    </div>
+    <div class="base"><span>© <span data-year>2026</span> Atom Research</span><span>Fast, cheap intelligence. Measured honestly.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

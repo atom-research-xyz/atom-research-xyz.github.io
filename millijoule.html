@@ -1,150 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MilliJoule · Atom Research</title>
-  <meta name="description" content="MilliJoule: an AI inference engine built to use as little energy as possible for every answer, on NVIDIA, Apple and AMD chips.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MilliJoule · Atom Research</title>
+<meta name="description" content="MilliJoule is an AI inference engine built to use as little energy as possible for every answer. Running on Apple silicon today.">
+<meta property="og:title" content="MilliJoule · Atom Research">
+<meta property="og:description" content="MilliJoule is an AI inference engine built to use as little energy as possible for every answer. Running on Apple silicon today.">
+<meta name="theme-color" content="#f3f1ea">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body class="energy-page">
-  <canvas class="stars" data-viz="stars" aria-hidden="true"></canvas>
-  <div class="page">
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="./" aria-label="Atom Research home">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.4" fill="currentColor" stroke="none"/></svg>
-          <span>Atom Research</span>
-        </a>
-        <nav class="nav">
-          <a href="discovery-os.html">Discovery OS</a>
-          <a href="millijoule.html" aria-current="page">MilliJoule</a>
-          <a class="hide-sm" href="./#principles">Principles</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="p-hero">
-        <canvas data-viz="power" aria-hidden="true"></canvas>
-        <div class="wrap">
-          <span class="label energy fade-in" data-scramble>02 · Energy-first inference</span>
-          <h1 class="mega" style="white-space:normal"><span class="line"><span>Milli</span></span><span class="line"><span class="dim">Joule</span></span></h1>
-          <p class="lede fade-in">An AI inference engine built around one number: the energy it takes to produce each word.</p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <span class="label energy reveal" data-scramble>The problem</span>
-          <p class="statement reveal d1" style="margin-top:28px">Every AI answer costs <span class="en">energy</span>. As AI use grows, so does the bill, yet today's engines are tuned for speed, not energy.</p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap split">
-          <div class="reveal">
-            <span class="label energy" data-scramble>Our answer</span>
-            <h2 class="split-title">Start from the joules</h2>
-            <p class="big">MilliJoule judges every design choice by the energy per word it produces, measured on the chip itself, at the speed users expect.</p>
-          </div>
-          <div class="viz-box reveal d1">
-            <span class="label energy">Power trace</span>
-            <canvas data-viz="power" aria-hidden="true"></canvas>
-            <span class="caption">Illustration</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label energy" data-scramble>Platforms</span>
-            <div>
-              <h2>Runs where<br>AI runs</h2>
-              <p>One engine, tuned for each chip family instead of one lowest-common-denominator path.</p>
-            </div>
-          </div>
-          <div class="platforms reveal d1">
-            <div class="platform">
-              <span class="chip">CUDA</span>
-              <h3>NVIDIA GPUs</h3>
-              <p>Planned for Blackwell-class data-centre GPUs and newer.</p>
-              <span class="status">Planned</span>
-            </div>
-            <a class="platform live" href="millijoule-mlx.html">
-              <span class="chip">MLX</span>
-              <h3>Apple silicon</h3>
-              <p>Runs on Macs today, with first results against the leading open engines.</p>
-              <span class="status">See the results <span class="arrow">→</span></span>
-            </a>
-            <div class="platform">
-              <span class="chip">ROCm</span>
-              <h3>AMD GPUs</h3>
-              <p>The same engine on AMD Instinct accelerators.</p>
-              <span class="status">Planned</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label energy" data-scramble>Architecture</span>
-            <div>
-              <h2>Where the<br>joules go</h2>
-              <p>Energy is spent at every stage of serving a request, so we build and measure the engine as one system.</p>
-            </div>
-          </div>
-          <div class="pipeline reveal d1">
-            <div class="flow"></div>
-            <div class="stage"><span class="n">01</span><h3>Scheduler</h3><p>Keeps the chip busy by serving many requests together.</p></div>
-            <div class="stage"><span class="n">02</span><h3>Memory</h3><p>Reuses work already done instead of computing it again.</p></div>
-            <div class="stage"><span class="n">03</span><h3>Kernels</h3><p>The core maths, chosen for energy, starting with mixture-of-experts models.</p></div>
-            <div class="stage"><span class="n">04</span><h3>Hardware</h3><p>Uses what each chip offers rather than the lowest common denominator.</p></div>
-            <div class="stage"><span class="n">05</span><h3>Meter</h3><p>Reads the chip's own energy counters on our benchmarks.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="label energy" data-scramble>Method</span>
-            <div><h2>How we<br>measure</h2></div>
-          </div>
-          <ul class="rules reveal d1">
-            <li><span class="n">M1</span><div><strong>Measure on the hardware</strong><span>Energy comes from the chip's own power counters.</span></div></li>
-            <li><span class="n">M2</span><div><strong>Respect the noise</strong><span>A gain only counts if it is bigger than the measurement error and holds up on a repeat run.</span></div></li>
-            <li><span class="n">M3</span><div><strong>Never quote a number alone</strong><span>Every figure comes with its chip, model and speed target, so it can't be compared unfairly.</span></div></li>
-            <li><span class="n">M4</span><div><strong>Count idle power</strong><span>A real server spends time waiting too, so we include it.</span></div></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap next reveal">
-          <span class="label">Next · 01</span>
-          <a class="big" href="discovery-os.html">Discovery OS →</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <p class="footer-mega" aria-hidden="true">Atom Research</p>
-        <div class="footer-row">
-          <span>© 2026 Atom Research</span>
-          <nav><a href="./">Home</a><a href="discovery-os.html">Discovery OS</a><a href="millijoule.html">MilliJoule</a></nav>
-        </div>
-      </div>
-    </footer>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Atom Research home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#16140f" stroke-width="2.4" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#16140f" stroke-width="2.4" transform="rotate(30 20 20)" opacity=".35"/><circle cx="20" cy="20" r="4.4" fill="#ff4f1f"/></svg><span>Atom<small>Research</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="nebula.html">Nebula OCR</a>
+      <a href="millijoule.html" aria-current="page">MilliJoule</a>
+      <a href="discovery-os.html">Discovery OS</a>
+      <a href="https://github.com/atom-research-xyz/Scout">Scout</a>
+    </nav>
+    <a class="btn dark sm" data-contact href="#">Get in touch</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </div>
-  <script src="site.js"></script>
+</header>
+<main>
+
+<section class="graph"><div class="wrap hero">
+  <span class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 4.5 13.5h6.5l-1 8 9-11h-6.5z"/></svg>MilliJoule</span>
+  <h1>AI inference, measured in joules.</h1>
+  <div class="hero-row">
+    <div>
+      <p class="lede">Every AI answer costs energy, and today's engines are tuned for speed alone. MilliJoule judges every design choice by the energy it takes to produce each word, at the speed people expect.</p>
+      <div class="btns"><a class="btn solid" href="millijoule-mlx.html">See Apple silicon results <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" data-contact href="#">Get in touch</a></div>
+    </div>
+    <ul class="facts"><li><b>Apple silicon (MLX)</b><span>Available</span></li><li><b>NVIDIA (CUDA)</b><span>Planned</span></li><li><b>AMD (ROCm)</b><span>Planned</span></li><li><b>Focus</b><span>Mixture-of-experts</span></li></ul>
+  </div>
+</div></section>
+
+<section class="band black">
+  <div class="wrap">
+    <div class="head"><h2>Where the joules go.</h2><p>Energy is spent at every stage of serving a request, so we build and measure the engine as one system.</p></div>
+    <div class="route" style="color:#fff">
+      <div class="stop"><span class="dot">1</span><h3>Scheduler</h3><p>Keeps the chip busy by serving many requests together.</p></div>
+      <div class="stop"><span class="dot">2</span><h3>Memory</h3><p>Reuses work already done instead of computing it again.</p></div>
+      <div class="stop"><span class="dot">3</span><h3>Kernels</h3><p>The core maths, chosen for energy.</p></div>
+      <div class="stop"><span class="dot">4</span><h3>Hardware</h3><p>Uses what each chip offers.</p></div>
+      <div class="stop"><span class="dot">5</span><h3>Meter</h3><p>Reads the chip's own energy counters.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>One engine, tuned for each chip.</h2><p>No lowest-common-denominator path. Each chip family gets its own backend.</p></div>
+    <div class="plist">
+      <a class="prow" href="millijoule-mlx.html"><h3><span class="mono" style="font-size:15px;color:var(--cobalt)">MLX</span>Apple silicon</h3><p>Runs on Macs today, with first results against the leading open engines.</p><span class="status live">Available</span><span class="go">→</span></a>
+      <div class="prow"><h3><span class="mono" style="font-size:15px;color:var(--cobalt)">CUDA</span>NVIDIA GPUs</h3><p>Planned for Blackwell-class data-centre GPUs and newer.</p><span class="status">Planned</span><span></span></div>
+      <div class="prow"><h3><span class="mono" style="font-size:15px;color:var(--cobalt)">ROCm</span>AMD GPUs</h3><p>The same engine on AMD Instinct accelerators.</p><span class="status">Planned</span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap">
+    <div class="head"><h2>How we measure.</h2><p>An energy number means nothing without its context. Every figure follows these rules.</p></div>
+    <ul class="rules">
+      <li><strong>Measure on the hardware</strong><span>Energy comes from the chip's own power counters.</span></li>
+      <li><strong>Respect the noise</strong><span>A gain only counts if it is bigger than the measurement error and holds up on a repeat run.</span></li>
+      <li><strong>Never quote a number alone</strong><span>Every figure comes with its chip, model and speed target, so it can't be compared unfairly.</span></li>
+      <li><strong>Count idle power</strong><span>A real server spends time waiting too, so we include it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tint"><div class="wrap cta">
+  <div><h2>Running models on Macs?</h2><p>See how MilliJoule compares with the most popular open engines on Apple silicon.</p></div>
+  <div class="btns"><a class="btn solid" href="millijoule-mlx.html">See the results <span class="arr" aria-hidden="true">→</span></a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="Atom Research home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(30 20 20)" opacity=".35"/><circle cx="20" cy="20" r="4.4" fill="#ff4f1f"/></svg><span>Atom<small>Research</small></span></a>
+        <p class="tagline">An AI research lab making intelligence fast, cheap and able to run anywhere.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="nebula.html">Nebula OCR</a></li>
+        <li><a href="index.html#orion">Orion</a></li>
+        <li><a href="millijoule.html">MilliJoule</a></li>
+        <li><a href="discovery-os.html">Discovery OS</a></li>
+        <li><a href="https://github.com/atom-research-xyz/Scout">Scout</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#principles">How we work</a></li>
+        <li><a href="https://github.com/atom-research-xyz">GitHub</a></li>
+      </ul></div>
+      <div><h4>Get started</h4><ul>
+        <li><a data-contact href="#">Get in touch</a></li>
+        <li><a href="nebula.html#run">Nebula early access</a></li>
+      </ul></div>
+    </div>
+    <div class="base"><span>© <span data-year>2026</span> Atom Research</span><span>Fast, cheap intelligence. Measured honestly.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
