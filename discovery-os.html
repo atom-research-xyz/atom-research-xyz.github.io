@@ -60,15 +60,52 @@
   <div class="wrap">
     <div class="split">
       <div><span class="step">Step 1</span><h3>Start with a question</h3><p class="big">Ask in plain words. The agents turn it into a plan and work through it step by step.</p></div>
-      <figure class="shot-d"><img src="assets/dos-plan.png" width="424" height="234" loading="lazy" alt="A Discovery OS research plan with every step checked off"></figure>
+      <figure class="shot-d"><div class="ui" role="img" aria-label="A Discovery OS research plan with every step checked off">
+<div class="bar"><span>plans/smelt.plan.md</span><span>7/7</span></div>
+<h4>SMELT small-scale reproduction</h4>
+<p>Read paper, implement baseline MoE and SMELT (middle half looped twice) with matched FLOPs/params/KV, train on stdlib Python source, fit scaling laws, compare. Budget: ≤12 experiments, stop early if no gain.</p>
+<span class="lnk">Read detailed plan</span>
+<ul class="todos"><span class="k">7 TODOS</span><li>Read paper</li><li>Look at environment (torch, CPU/GPU, data)</li><li>Write model+training script with matching numbers</li><li>Run small sizes/token budgets</li><li>Fit scaling laws and report</li><li>Attention sink measurement</li><li>Reviewer + monitor, summary</li></ul>
+<div class="done">✓ All todos complete</div>
+</div></figure>
     </div>
     <div class="split flip">
       <div><span class="step">Step 2</span><h3>Watch the evidence build</h3><p class="big">Every experiment is run, scored and charted. Each number links back to the code that produced it.</p></div>
-      <figure class="shot-d"><img src="assets/dos-runs.png" width="212" height="446" loading="lazy" alt="Experiment runs ranked by score, with the output of the final report script"></figure>
+      <figure class="shot-d"><div class="ui" role="img" aria-label="Experiment runs ranked by score, with the output of the final report script">
+<div class="bar"><span>PROGRESS</span><span>Whole project</span></div>
+<div class="row"><span class="sel">cv_acc ▾</span><span class="badge">self-reported</span><span class="best"><small>best</small>0.96</span></div>
+<svg class="mini" viewBox="0 0 300 90" aria-hidden="true"><text x="0" y="12" fill="#8b90a0" font-size="9" font-family="monospace">0.96</text><text x="0" y="86" fill="#8b90a0" font-size="9" font-family="monospace">0.94</text><path d="M30 8 H298" stroke="#3ecf8e" stroke-width="1.5"/><circle cx="30" cy="8" r="3.5" fill="#3ecf8e"/><circle cx="164" cy="34" r="3" fill="#8b90a0"/><circle cx="296" cy="82" r="3" fill="#8b90a0"/></svg>
+<ol class="rank"><li><i>1</i><span>Run scripts/lr_cv.py <em>· logistic regression</em></span><b>0.96</b></li><li><i>2</i><span>Run scripts/svm_cv.py <em>· RBF SVM</em></span><b>0.9533</b></li><li><i>3</i><span>Run scripts/rf_cv.py <em>· random forest</em></span><b>0.94</b></li></ol>
+<h4>Run scripts/report.py</h4>
+<div class="meta">completed · 1.3 s · OpenShell sandbox · orchestrator</div>
+<pre>[ran in OpenShell sandbox 'discovery-os']
+# Iris: 5-fold stratified CV
+
+Model                Mean acc   Std
+LogisticRegression   0.9600     0.0133
+RBF SVM              0.9533     0.0163
+Random Forest        0.9400     0.0249
+
+Best: LogisticRegression. With only
+150 samples the gaps (1-2 samples
+per fold) are within one std, so
+they are not meaningful.</pre>
+</div></figure>
     </div>
     <div class="split">
       <div><span class="step">Step 3</span><h3>Stay in control</h3><p class="big">Set limits on time and spend, and redirect the work at any point. A separate reviewer checks results before they reach you.</p></div>
-      <figure class="shot-d"><img src="assets/dos-limits.png" width="268" height="374" loading="lazy" alt="Setting a project's limits on experiments, time and spend"></figure>
+      <figure class="shot-d"><div class="ui" role="img" aria-label="Setting a project's limits on experiments, time and spend">
+<div class="bar"><span>CREATE NEW PROJECT</span><span>Limits (optional)</span></div>
+<div class="fl">
+<div><label>Experiments per run</label><div class="inp">No limit</div></div>
+<div><label>Time per run (min)</label><div class="inp">No limit</div></div>
+<div><label>Spend per run ($)</label><div class="inp">No limit</div></div>
+<div><label>Time per script (min)</label><div class="inp val">10</div></div>
+<div><label>Training time per experiment (min)</label><div class="inp">Not fixed</div></div>
+</div>
+<p style="margin-top:14px">These apply to each run. Near a time or spend limit, or once the experiment limit is reached, the agent is told to wrap up and report what it has. At the time or spend limit the run stops.</p>
+<div class="btns2"><span>Cancel</span><span class="p">Create Project</span></div>
+</div></figure>
     </div>
   </div>
 </section>

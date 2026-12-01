@@ -38,7 +38,7 @@
       <p class="lede">Scout is an always-on AI assistant for your desktop, browser and phone. It remembers what matters to you, works with your email and calendar, runs tasks on a schedule, and checks with you before anything consequential: sending mail, spending money or changing your accounts.</p>
       <div class="btns"><a class="btn solid" href="https://github.com/atom-research-xyz/Scout">View on GitHub ↗</a><a class="btn ghost" href="#safe">How it keeps data safe</a></div>
     </div>
-    <ul class="facts"><li><b>License</b><span>MIT, open source</span></li><li><b>Apps</b><span>Desktop, web, iOS, Android</span></li><li><b>Models</b><span>Your choice of provider</span></li><li><b>Built on</b><span>Hermes Agent</span></li></ul>
+    <ul class="facts"><li><b>License</b><span>MIT, open source</span></li><li><b>Apps</b><span>Desktop, web, iOS, Android</span></li><li><b>Models</b><span>Any provider, or run locally</span></li><li><b>Built on</b><span>Hermes Agent</span></li></ul>
   </div>
 </div></section>
 
@@ -56,9 +56,40 @@
   </div>
 </section>
 
+
+<section class="band tint" id="how">
+  <div class="wrap">
+    <div class="head">
+<h2>How a task runs.</h2>
+<p>Scout does the legwork on its own. Anything that sends, spends or changes an account stops at you first.</p>
+</div>
+    <div class="flowwrap">
+      <div class="route">
+        <div class="stop"><span class="dot">01</span><h3>You ask</h3><p>From the desktop, web or phone app, or a schedule you set fires.</p></div>
+        <div class="stop"><span class="dot">02</span><h3>Scout plans</h3><p>It picks the tools and skills it needs and breaks the job into steps.</p></div>
+        <div class="stop"><span class="dot">03</span><h3>It does the reading</h3><p>Mail, calendar and files are read-only. Web research goes to the separate browser agent.</p></div>
+        <div class="stop ask"><span class="dot">04</span><h3>It asks you</h3><p>Sending, paying or changing an account shows an approval card. Nothing happens until you tap Approve.</p></div>
+        <div class="stop"><span class="dot">05</span><h3>It acts and reports back</h3><p>You get the result, with what it did, on whichever device you're using.</p></div>
+      </div>
+      <div>
+        <div class="approve" aria-label="Illustration of an approval card">
+          <span class="lbl">Needs your approval</span>
+          <h4>Place grocery order</h4>
+          <p style="font-size:15px">Scout has the cart ready and is waiting for you before it checks out.</p>
+          <dl><dt>Action</dt><dd>Checkout on Zepto</dd><dt>Items</dt><dd>From your weekly list</dd><dt>Payment</dt><dd>Only after you approve</dd></dl>
+          <div class="act"><span>Decline</span><span class="yes">Approve</span></div>
+          <small>If you don't answer, nothing is sent or bought.</small>
+        </div>
+        <p class="cap-note">Illustration. Sample content, not real data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band black" id="safe">
   <div class="wrap">
     <div class="head"><h2>Two agents, with a wall between them.</h2><p>The agent that reads your mail never touches the open web, and the agent that browses never sees your data. A page that hijacks the browser has nowhere to go.</p></div>
+    <figure class="diagram"><svg class="h" viewBox="0 0 1000 330" role="img" aria-label="Diagram: the User Agent with your mail, calendar, files and memory sits in one sandbox. The Browser Agent with the browser and an egress proxy sits in another. Tasks go to the browser without personal data, and results come back only through a guardrails sandbox."><style>.t{font:600 17px Inter Tight,Inter,sans-serif;fill:#fff}.s{font:500 11.5px JetBrains Mono,monospace;fill:#a9a393}.c{font:500 12px JetBrains Mono,monospace;fill:#e9e5d9}.a{font:500 12px JetBrains Mono,monospace;fill:#ff4f1f}.w{font:500 11px JetBrains Mono,monospace;fill:#8a8476;letter-spacing:.08em}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff4f1f"/></marker></defs><rect x="0" y="40" width="330" height="250" rx="12" fill="#22201a" stroke="#3a372e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="18" y="70" class="t">User Agent</text><text x="18" y="90" class="s">SANDBOX 1 · OPENSHELL</text><rect x="18" y="120" width="54.8" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="45.4" y="138.5" class="c" text-anchor="middle">Mail</text><rect x="80.8" y="120" width="87.6" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="124.6" y="138.5" class="c" text-anchor="middle">Calendar</text><rect x="176.39999999999998" y="120" width="63.0" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="207.89999999999998" y="138.5" class="c" text-anchor="middle">Files</text><rect x="18" y="156" width="71.19999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="53.599999999999994" y="174.5" class="c" text-anchor="middle">Memory</text><text x="18" y="205" class="s">Google APIs: read-only</text><text x="18" y="225" class="s">No route to the open web</text><rect x="372" y="150" width="256" height="140" rx="12" fill="#22201a" stroke="#3a372e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="390" y="180" class="t">Guardrails</text><text x="390" y="200" class="s">SANDBOX 3 · OPENSHELL</text><rect x="390" y="218" width="120.39999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="450.2" y="236.5" class="c" text-anchor="middle">Schema check</text><rect x="518.4" y="218" width="54.8" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="545.8" y="236.5" class="c" text-anchor="middle">NeMo</text><text x="390" y="272" class="s">Can't decide → refused</text><rect x="670" y="40" width="330" height="250" rx="12" fill="#22201a" stroke="#3a372e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="688" y="70" class="t">Browser Agent</text><text x="688" y="90" class="s">SANDBOX 2 · OPENSHELL</text><rect x="688" y="120" width="79.39999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="727.7" y="138.5" class="c" text-anchor="middle">Browser</text><rect x="775.4" y="120" width="120.39999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="835.6" y="138.5" class="c" text-anchor="middle">Egress proxy</text><text x="688" y="205" class="s">No personal data</text><text x="688" y="225" class="s">Private networks blocked</text><path d="M330 92 H668" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar)" fill="none"/><text x="500" y="82" class="a" text-anchor="middle">task, no personal data</text><path d="M670 230 H630" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar)" fill="none"/><path d="M372 230 H332" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar)" fill="none"/><text x="500" y="140" class="a" text-anchor="middle">typed result only</text><text x="835" y="318" class="w" text-anchor="middle">↓ OPEN WEB</text><text x="165" y="318" class="w" text-anchor="middle">YOUR DATA STAYS HERE</text></svg><svg class="v" viewBox="0 0 360 640" role="img" aria-label="Diagram: User Agent sandbox with your data, Guardrails sandbox in the middle, Browser Agent sandbox with the web. Tasks go to the browser without personal data; results come back only through guardrails."><style>.t{font:600 17px Inter Tight,Inter,sans-serif;fill:#fff}.s{font:500 11.5px JetBrains Mono,monospace;fill:#a9a393}.c{font:500 12px JetBrains Mono,monospace;fill:#e9e5d9}.a{font:500 12px JetBrains Mono,monospace;fill:#ff4f1f}.w{font:500 11px JetBrains Mono,monospace;fill:#8a8476;letter-spacing:.08em}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff4f1f"/></marker></defs><rect x="34" y="0" width="326" height="160" rx="12" fill="#22201a" stroke="#3a372e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="52" y="30" class="t">User Agent</text><text x="52" y="50" class="s">SANDBOX 1 · OPENSHELL</text><rect x="52" y="68" width="54.8" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="79.4" y="86.5" class="c" text-anchor="middle">Mail</text><rect x="114.8" y="68" width="87.6" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="158.6" y="86.5" class="c" text-anchor="middle">Calendar</text><rect x="210.39999999999998" y="68" width="63.0" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="241.89999999999998" y="86.5" class="c" text-anchor="middle">Files</text><rect x="52" y="104" width="71.19999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="87.6" y="122.5" class="c" text-anchor="middle">Memory</text><text x="52" y="145" class="s">Read-only Google APIs · no web</text><rect x="34" y="240" width="326" height="140" rx="12" fill="#22201a" stroke="#3a372e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="52" y="270" class="t">Guardrails</text><text x="52" y="290" class="s">SANDBOX 3 · OPENSHELL</text><rect x="52" y="302" width="120.39999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="112.19999999999999" y="320.5" class="c" text-anchor="middle">Schema check</text><rect x="180.39999999999998" y="302" width="54.8" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="207.79999999999998" y="320.5" class="c" text-anchor="middle">NeMo</text><text x="52" y="358" class="s">Can't decide → refused</text><rect x="34" y="460" width="326" height="150" rx="12" fill="#22201a" stroke="#3a372e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="52" y="490" class="t">Browser Agent</text><text x="52" y="510" class="s">SANDBOX 2 · OPENSHELL</text><rect x="52" y="528" width="79.39999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="91.69999999999999" y="546.5" class="c" text-anchor="middle">Browser</text><rect x="139.39999999999998" y="528" width="120.39999999999999" height="28" rx="6" fill="#16140f" stroke="#4a463b"/><text x="199.59999999999997" y="546.5" class="c" text-anchor="middle">Egress proxy</text><text x="52" y="590" class="s">No personal data · private nets blocked</text><path d="M34 40 H12 V500 H30" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar)" fill="none"/><text x="8" y="320" class="a" transform="rotate(-90 8 320)" text-anchor="middle" dy="-2">task, no personal data</text><path d="M197 460 V384" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar)" fill="none"/><path d="M197 240 V164" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar)" fill="none"/><text x="207" y="426" class="a">typed result</text><text x="207" y="206" class="a">typed result</text><text x="197" y="634" class="w" text-anchor="middle">↓ OPEN WEB</text></svg></figure>
     <div class="cols3" style="color:#d9d4c6">
       <div class="col" style="border-color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg><h3>User Agent</h3><p>Holds your mail, files, calendar and memory. No access to the open web. Google APIs are limited to read-only calls at the system level, so it can't send on its own.</p></div>
       <div class="col" style="border-color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M10 9v11.5"/></svg><h3>Guardrails in between</h3><p>The browser can only hand back a small, typed result. Code validates it, then NVIDIA NeMo Guardrails checks it in a third sandbox. If the check can't answer, the result is refused.</p></div>
@@ -79,14 +110,57 @@
   </div>
 </section>
 
-<section class="band rule">
+<section class="band rule" id="models">
   <div class="wrap">
-    <div class="head"><h2>Your models, your choice.</h2><p>Pick the provider and the model in settings. If the default fails, Scout falls back to the next one automatically.</p></div>
-    <ul class="rules">
-      <li><strong>Nebius Token Factory</strong><span>The default. Serves open NVIDIA Nemotron models, with DeepSeek as a fallback, through one API key.</span></li>
-      <li><strong>NVIDIA NIM</strong><span>NVIDIA's hosted models, or your own local NIM.</span></li>
-      <li><strong>Mistral</strong><span>Fast models for quick, everyday calls.</span></li>
-    </ul>
+    <div class="head">
+<h2>Any model, hosted or on your own machine.</h2>
+<p>Pick the provider and model in settings. List a few, and if one fails Scout moves to the next on its own.</p>
+</div>
+    <figure class="diagram">
+<svg class="h" viewBox="0 0 1000 200" role="img" aria-label="Diagram: the desktop, web and phone apps connect to your Scout server, which calls a hosted model provider or a model running locally.">
+<style>.t2{font:600 16px Inter Tight,Inter,sans-serif;fill:#16140f}.s2{font:500 11.5px JetBrains Mono,monospace;fill:#8a8476}.a2{font:500 12px JetBrains Mono,monospace;fill:#ff4f1f}</style>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ff4f1f"/></marker></defs>
+<rect x="0" y="10" width="220" height="48" rx="10" fill="#faf9f5" stroke="#d8d3c4"/><text x="18" y="40" class="t2">Desktop app</text>
+<rect x="0" y="76" width="220" height="48" rx="10" fill="#faf9f5" stroke="#d8d3c4"/><text x="18" y="106" class="t2">Web app</text>
+<rect x="0" y="142" width="220" height="48" rx="10" fill="#faf9f5" stroke="#d8d3c4"/><text x="18" y="172" class="t2">Phone app</text>
+<path d="M220 34 C270 34 270 100 318 100" stroke="#ff4f1f" stroke-width="2" fill="none"/>
+<path d="M220 100 H318" stroke="#ff4f1f" stroke-width="2" fill="none"/>
+<path d="M220 166 C270 166 270 100 318 100" stroke="#ff4f1f" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+<rect x="320" y="52" width="300" height="96" rx="12" fill="#16140f"/>
+<text x="344" y="92" style="font:600 18px Inter Tight,Inter,sans-serif;fill:#fff">Your Scout server</text>
+<text x="344" y="116" class="s2" style="fill:#a9a393">memory · skills · schedules</text>
+<path d="M620 100 C660 100 660 50 704 50" stroke="#ff4f1f" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+<path d="M620 100 C660 100 660 150 704 150" stroke="#ff4f1f" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+<rect x="706" y="14" width="294" height="72" rx="10" fill="#faf9f5" stroke="#d8d3c4"/><text x="726" y="44" class="t2">Hosted API</text><text x="726" y="66" class="s2">Anthropic, OpenAI, Gemini…</text>
+<rect x="706" y="114" width="294" height="72" rx="10" fill="#faf9f5" stroke="#ff4f1f" stroke-width="1.5"/><text x="726" y="144" class="t2">On your machine</text><text x="726" y="166" class="s2">Ollama, LM Studio, vLLM…</text>
+</svg>
+<svg class="v" viewBox="0 0 360 350" role="img" aria-label="Diagram: your apps connect to your Scout server, which calls a hosted model provider or a local model.">
+<style>.t2{font:600 16px Inter Tight,Inter,sans-serif;fill:#16140f}.s2{font:500 11.5px JetBrains Mono,monospace;fill:#8a8476}</style>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ff4f1f"/></marker></defs>
+<rect x="0" y="0" width="360" height="56" rx="10" fill="#faf9f5" stroke="#d8d3c4"/><text x="18" y="34" class="t2">Desktop · Web · Phone</text>
+<path d="M180 56 V112" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar3)"/>
+<rect x="0" y="114" width="360" height="86" rx="12" fill="#16140f"/>
+<text x="18" y="152" style="font:600 18px Inter Tight,Inter,sans-serif;fill:#fff">Your Scout server</text>
+<text x="18" y="176" class="s2" style="fill:#a9a393">memory · skills · schedules</text>
+<path d="M90 200 V256" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar3)"/>
+<path d="M270 200 V256" stroke="#ff4f1f" stroke-width="2" marker-end="url(#ar3)"/>
+<rect x="0" y="258" width="172" height="88" rx="10" fill="#faf9f5" stroke="#d8d3c4"/><text x="14" y="288" class="t2">Hosted API</text><text x="14" y="310" class="s2">Anthropic,</text><text x="14" y="328" class="s2">OpenAI, Gemini…</text>
+<rect x="188" y="258" width="172" height="88" rx="10" fill="#faf9f5" stroke="#ff4f1f" stroke-width="1.5"/><text x="202" y="288" class="t2">Your machine</text><text x="202" y="310" class="s2">Ollama, LM Studio,</text><text x="202" y="328" class="s2">vLLM, llama.cpp</text>
+</svg>
+    </figure>
+    <div class="models2">
+      <div class="mcard">
+        <h3>Hosted models</h3>
+        <p>Bring a key from the provider you already use. Claude, GPT, Gemini and open models all work.</p>
+        <ul class="chips"><li>Anthropic</li><li>OpenAI</li><li>Google Gemini</li><li>OpenRouter</li><li>Mistral</li><li>NVIDIA NIM</li><li>Nebius</li><li>Hugging Face</li><li>Azure / Bedrock</li><li>+ more</li></ul>
+      </div>
+      <div class="mcard">
+        <h3>Local models</h3>
+        <p>Point Scout at a model running on your own hardware, so your prompts don't leave your network.</p>
+        <ul class="chips"><li class="on">Ollama</li><li class="on">LM Studio</li><li class="on">vLLM</li><li class="on">llama.cpp</li><li class="on">Any OpenAI-compatible server</li></ul>
+      </div>
+    </div>
+    <p class="note">The default setup uses Nebius Token Factory with open NVIDIA Nemotron models and a DeepSeek fallback, under one API key. Change it any time in Model Settings.</p>
   </div>
 </section>
 
