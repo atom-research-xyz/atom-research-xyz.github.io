@@ -373,3 +373,8 @@ a.pcard:hover{border-color:var(--ink)}
 .ui .btns2 span{padding:9px 14px;border-radius:7px;border:1px solid var(--u-l);font-weight:500}
 .ui .btns2 span.p{background:#e9eaee;color:#0d0f14;border-color:#e9eaee}
 @media (max-width:480px){.ui .fl{grid-template-columns:minmax(0,1fr)}.ui{padding:16px}.ui pre{font-size:10.5px;padding:10px}}
+
+.shot img{display:block;width:100%;height:auto}
+.split.wide{grid-template-columns:minmax(0,.62fr) minmax(0,1.7fr)}
+.split.wide.flip{grid-template-columns:minmax(0,1.7fr) minmax(0,.62fr)}
+@media (max-width:1020px){.split.wide,.split.wide.flip{grid-template-columns:minmax(0,1fr)}}
